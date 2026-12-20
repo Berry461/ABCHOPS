@@ -92,6 +92,7 @@ textarea{min-height:70px;resize:vertical}
 .eform h3{font-size:24px}
 .eform input,.eform select,.eform textarea{background:#fff;color:#2b2b2b;border-color:#e2d6cb}
 .eform .ok{color:#1b7a3a;font-weight:600;margin:0}
+.eform .ok a{color:#1b7a3a}
 footer{background:#1d1d1d;color:#d9cfc8;padding:28px 0;font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
 footer a{color:#fff}

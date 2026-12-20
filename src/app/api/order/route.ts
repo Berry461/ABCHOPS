@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { clean, sendToOwner, validPhone } from "@/lib/email";
+import { clean, emailConfigured, sendToOwner, validPhone } from "@/lib/email";
 import { productById } from "@/lib/products";
 import { money, site } from "@/lib/site";
 
@@ -43,6 +43,9 @@ export async function POST(req: Request) {
   const delivery = mode === "Delivery" ? site.deliveryFee : 0;
   const total = subtotal + delivery;
   const orderNo = "ABC-" + Date.now().toString(36).toUpperCase().slice(-6);
+
+  // No email set up yet: the browser sends the order on WhatsApp instead.
+  if (!emailConfigured()) return NextResponse.json({ ok: true, orderNo, total, via: "whatsapp" });
 
   try {
     await sendToOwner(`New ABCHOPS order ${orderNo} – ${money(total)}`, [

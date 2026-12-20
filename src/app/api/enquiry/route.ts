@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { clean, sendToOwner, validPhone } from "@/lib/email";
+import { clean, emailConfigured, sendToOwner, validPhone } from "@/lib/email";
 
 export async function POST(req: Request) {
   let body: Record<string, unknown>;
@@ -21,6 +21,9 @@ export async function POST(req: Request) {
   if (!name) return NextResponse.json({ error: "Please enter your name." }, { status: 400 });
   if (!validPhone(phone)) return NextResponse.json({ error: "Please enter a valid phone number." }, { status: 400 });
   if (!date || guests < 1) return NextResponse.json({ error: "Please add the event date and number of guests." }, { status: 400 });
+
+  // No email set up yet: the browser sends the request on WhatsApp instead.
+  if (!emailConfigured()) return NextResponse.json({ ok: true, via: "whatsapp" });
 
   try {
     await sendToOwner(`ABCHOPS event enquiry – ${type}, ${date}, ${guests} guests`, [

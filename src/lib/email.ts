@@ -4,6 +4,9 @@ import { Resend } from "resend";
 const esc = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
+/** True once RESEND_API_KEY and ORDER_EMAIL are set. Until then, forms hand over to WhatsApp. */
+export const emailConfigured = () => Boolean(process.env.RESEND_API_KEY && process.env.ORDER_EMAIL);
+
 /** Sends a simple table email to the shop owner. Throws if not configured or sending fails. */
 export async function sendToOwner(subject: string, rows: [string, string][]) {
   const key = process.env.RESEND_API_KEY;

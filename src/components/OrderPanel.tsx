@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { money, site, waLink } from "@/lib/site";
 import { useCart } from "./CartProvider";
 
-type Done = { orderNo: string; name: string; pay: string; text: string };
+type Done = { orderNo: string; name: string; pay: string; text: string; viaWhatsApp: boolean };
 
 export function OrderPanel() {
   const cart = useCart();
@@ -49,7 +49,13 @@ export function OrderPanel() {
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error);
-      setDone({ orderNo: data.orderNo, name: f.name, pay: f.pay, text: `${data.orderNo}\n${text}` });
+      setDone({
+        orderNo: data.orderNo,
+        name: f.name,
+        pay: f.pay,
+        text: `Order ${data.orderNo}\n${text}`,
+        viaWhatsApp: data.via === "whatsapp",
+      });
       dialog.current?.showModal();
       cart.clear();
       form.reset();
@@ -152,14 +158,16 @@ export function OrderPanel() {
       </form>
 
       <dialog ref={dialog}>
-        <h2>Order received!</h2>
+        <h2>{done?.viaWhatsApp ? "One last step" : "Order received!"}</h2>
         {done && (
           <>
             <p>
-              Thank you, <b>{done.name}</b>. Your order number is <b>{done.orderNo}</b>. We&apos;ll call or WhatsApp
-              you shortly to confirm.
+              Thank you, <b>{done.name}</b>. Your order number is <b>{done.orderNo}</b>.{" "}
+              {done.viaWhatsApp
+                ? "Tap the button below to send your order to us on WhatsApp, and we'll confirm it there."
+                : "We'll call or WhatsApp you shortly to confirm."}
             </p>
-            {done.pay === "Bank transfer" && (
+            {done.pay === "Bank transfer" && !site.bankDetails.includes("__") && (
               <p>
                 Pay by bank transfer to: {site.bankDetails}. Use {done.orderNo} as the reference.
               </p>
@@ -168,7 +176,7 @@ export function OrderPanel() {
         )}
         <div className="btns">
           <a className="wa" href={waLink(done?.text)} target="_blank" rel="noopener">
-            Also send on WhatsApp
+            {done?.viaWhatsApp ? "Send order on WhatsApp" : "Also send on WhatsApp"}
           </a>
           <button className="okb" type="button" onClick={() => dialog.current?.close()}>
             Done

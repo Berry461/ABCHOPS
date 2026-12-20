@@ -8,7 +8,7 @@ const packs = ["Cups", "Cones", "Boxes", "Party trays", "Not sure yet"];
 
 export function EventForm() {
   const [err, setErr] = useState<React.ReactNode>("");
-  const [ok, setOk] = useState("");
+  const [ok, setOk] = useState<React.ReactNode>("");
   const [sending, setSending] = useState(false);
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
@@ -31,7 +31,19 @@ export function EventForm() {
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error);
-      setOk("Thanks! We've got your request and will send you a quote shortly.");
+      setOk(
+        data.via === "whatsapp" ? (
+          <>
+            Almost done:{" "}
+            <a href={waLink(text)} target="_blank" rel="noopener">
+              tap here to send your request on WhatsApp
+            </a>{" "}
+            and we&apos;ll reply with a quote.
+          </>
+        ) : (
+          "Thanks! We've got your request and will send you a quote shortly."
+        )
+      );
       form.reset();
     } catch (x) {
       setErr(
