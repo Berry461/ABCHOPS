@@ -122,7 +122,8 @@ export function OrderPanel() {
       </div>
 
       <form onSubmit={submit} noValidate>
-        <input className="hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+        {/* Spam trap: bots fill it, people never see it. readOnly stops browser autofill from filling it. */}
+        <input className="hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" readOnly />
         <label>
           Full name
           <input name="name" autoComplete="name" />

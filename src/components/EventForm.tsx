@@ -63,7 +63,8 @@ export function EventForm() {
   return (
     <form className="eform" onSubmit={submit} noValidate>
       <h3>Get an event quote</h3>
-      <input className="hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+      {/* Spam trap: bots fill it, people never see it. readOnly stops browser autofill from filling it. */}
+      <input className="hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" readOnly />
       <label>
         Your name
         <input name="name" autoComplete="name" />

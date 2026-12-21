@@ -79,7 +79,7 @@ They are **not set yet**: the client has not given an email address. Until they 
 ## Rules
 
 1. **Prices are server-authoritative.** `api/order/route.ts` ignores any price sent by the browser and recalculates from `products.ts`. Keep it that way.
-2. Keep the hidden honeypot input (`name="website"`, class `hp`) on both forms, and the matching check in both API routes.
+2. Keep the hidden honeypot input (`name="website"`, class `hp`, `readOnly` so browser autofill skips it) on both forms, and the matching check in both API routes. When it is filled, the routes send no email but hand over to WhatsApp, so a real customer never loses an order.
 3. Every user-facing failure must offer the WhatsApp fallback link (`waLink(text)` with the order or enquiry pre-filled).
 4. Product and settings changes go in `products.ts` and `site.ts`, not hard-coded in components.
 5. Do not add photos or video that show identifiable guests, staff or personalised stickers with people's faces or names.

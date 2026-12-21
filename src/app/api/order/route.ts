@@ -11,9 +11,6 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Invalid request" }, { status: 400 });
   }
 
-  // Bots fill in the hidden "website" field; people never see it.
-  if (clean(body.website)) return NextResponse.json({ ok: true, orderNo: "ABC-000000" });
-
   const name = clean(body.name, 100);
   const phone = clean(body.phone, 30);
   const mode = body.mode === "Collection" ? "Collection" : "Delivery";
@@ -45,6 +42,13 @@ export async function POST(req: Request) {
   const subtotal = items.reduce((a, i) => a + i.line, 0);
   const total = subtotal + delivery;
   const orderNo = "ABC-" + Date.now().toString(36).toUpperCase().slice(-6);
+
+  // The hidden "website" spam trap is filled: no email. A real customer (e.g. one whose browser autofilled it)
+  // still finishes on WhatsApp; bots don't.
+  if (clean(body.website)) {
+    console.warn(`Order ${orderNo}: spam trap filled, handed to WhatsApp instead of email`);
+    return NextResponse.json({ ok: true, orderNo, total, via: "whatsapp" });
+  }
 
   // No email set up yet: the browser sends the order on WhatsApp instead.
   if (!emailConfigured()) return NextResponse.json({ ok: true, orderNo, total, via: "whatsapp" });

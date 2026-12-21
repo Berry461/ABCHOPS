@@ -8,7 +8,6 @@ export async function POST(req: Request) {
   } catch {
     return NextResponse.json({ error: "Invalid request" }, { status: 400 });
   }
-  if (clean(body.website)) return NextResponse.json({ ok: true });
 
   const name = clean(body.name, 100);
   const phone = clean(body.phone, 30);
@@ -21,6 +20,12 @@ export async function POST(req: Request) {
   if (!name) return NextResponse.json({ error: "Please enter your name." }, { status: 400 });
   if (!validPhone(phone)) return NextResponse.json({ error: "Please enter a valid phone number." }, { status: 400 });
   if (!date || guests < 1) return NextResponse.json({ error: "Please add the event date and number of guests." }, { status: 400 });
+
+  // Spam trap filled: no email; a real person still finishes on WhatsApp (see order route).
+  if (clean(body.website)) {
+    console.warn("Enquiry: spam trap filled, handed to WhatsApp instead of email");
+    return NextResponse.json({ ok: true, via: "whatsapp" });
+  }
 
   // No email set up yet: the browser sends the request on WhatsApp instead.
   if (!emailConfigured()) return NextResponse.json({ ok: true, via: "whatsapp" });
