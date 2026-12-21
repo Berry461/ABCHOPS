@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { clean, emailConfigured, sendToOwner, validPhone } from "@/lib/email";
 import { productById } from "@/lib/products";
-import { money, site } from "@/lib/site";
+import { deliveryFee, money, site } from "@/lib/site";
 
 export async function POST(req: Request) {
   let body: Record<string, unknown>;
@@ -39,8 +39,10 @@ export async function POST(req: Request) {
   if (mode === "Delivery" && (!address || !postcode))
     return NextResponse.json({ error: "Please enter your delivery address and postcode." }, { status: 400 });
 
+  const delivery = mode === "Delivery" ? deliveryFee(postcode) : 0;
+  if (delivery === null) return NextResponse.json({ error: "Please enter a full UK postcode." }, { status: 400 });
+
   const subtotal = items.reduce((a, i) => a + i.line, 0);
-  const delivery = mode === "Delivery" ? site.deliveryFee : 0;
   const total = subtotal + delivery;
   const orderNo = "ABC-" + Date.now().toString(36).toUpperCase().slice(-6);
 

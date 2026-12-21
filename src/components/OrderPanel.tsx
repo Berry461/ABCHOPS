@@ -1,8 +1,17 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { money, site, waLink } from "@/lib/site";
 import { useCart } from "./CartProvider";
+
+/** "2026-12-24" + "14:30" → "Thursday 24 December, 2:30pm"; blank date → "ASAP". */
+function formatWhen(date?: string, time?: string) {
+  if (!date) return time ? `As soon as possible, around ${formatTime(time)}` : "ASAP";
+  const d = new Date(`${date}T12:00:00`).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
+  return time ? `${d}, ${formatTime(time)}` : d;
+}
+const formatTime = (t: string) =>
+  new Date(`2000-01-01T${t}`).toLocaleTimeString("en-GB", { hour: "numeric", minute: "2-digit", hour12: true }).replace(" ", "");
 
 type Done = { orderNo: string; name: string; pay: string; text: string; viaWhatsApp: boolean };
 
@@ -13,17 +22,23 @@ export function OrderPanel() {
   const [done, setDone] = useState<Done | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const isDelivery = cart.mode === "Delivery";
+  const [today, setToday] = useState<string>();
+  // Set after load (not during the build) so the calendar can't offer past days.
+  useEffect(() => setToday(new Date().toLocaleDateString("en-CA")), []);
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setErr("");
     const form = e.currentTarget;
     const f = Object.fromEntries(new FormData(form)) as Record<string, string>;
+    if (f.date && today && f.date < today) return setErr("Please pick today or a later date.");
+    f.when = formatWhen(f.date, f.time);
     if (!cart.lines.length) return setErr("Add at least one snack or pack to your order.");
     if (!f.name?.trim()) return setErr("Please enter your name.");
     if ((f.phone ?? "").replace(/\D/g, "").length < 10) return setErr("Please enter a valid phone number.");
     if (isDelivery && (!f.address?.trim() || !f.postcode?.trim()))
       return setErr("Please enter your delivery address and postcode.");
+    if (cart.delivery === null) return setErr("Please enter a full UK postcode, e.g. SR1 3AA.");
 
     const text = [
       "New order",
@@ -33,7 +48,7 @@ export function OrderPanel() {
       `Name: ${f.name}`,
       `Phone: ${f.phone}`,
       isDelivery ? `Address: ${f.address}, ${f.postcode}` : "",
-      `When: ${f.when || "ASAP"}`,
+      `When: ${f.when}`,
       `Payment: ${f.pay}`,
       f.notes ? `Notes: ${f.notes}` : "",
     ]
@@ -98,11 +113,11 @@ export function OrderPanel() {
       {isDelivery && (
         <div className="tot">
           <span>Delivery</span>
-          <span>{money(cart.delivery)}</span>
+          <span>{cart.delivery === null ? "Enter postcode" : money(cart.delivery)}</span>
         </div>
       )}
       <div className="tot big">
-        <span>Total</span>
+        <span>{cart.delivery === null ? "Total before delivery" : "Total"}</span>
         <span>{money(cart.total)}</span>
       </div>
 
@@ -130,13 +145,32 @@ export function OrderPanel() {
           </label>
           <label>
             Postcode
-            <input name="postcode" autoComplete="postal-code" />
+            <input
+              name="postcode"
+              autoComplete="postal-code"
+              value={cart.postcode}
+              onChange={(e) => cart.setPostcode(e.target.value)}
+            />
           </label>
+          <p className="note">
+            Delivery is {money(site.delivery.local)} within Sunderland and {money(site.delivery.outside)} outside
+            Sunderland.
+          </p>
         </div>
-        <label>
-          When do you need it?
-          <input name="when" placeholder="e.g. Saturday 2pm" />
-        </label>
+        <fieldset className="when">
+          <legend>When do you need it?</legend>
+          <div className="two">
+            <label>
+              Date
+              <input name="date" type="date" min={today} />
+            </label>
+            <label>
+              Time (optional)
+              <input name="time" type="time" step={900} />
+            </label>
+          </div>
+          <p className="note">Leave blank for as soon as possible.</p>
+        </fieldset>
         <label>
           Payment
           <select name="pay">

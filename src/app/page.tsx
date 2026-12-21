@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ChristmasBar, ChristmasMenu } from "@/components/ChristmasMenu";
 import { EventForm } from "@/components/EventForm";
 import { Header } from "@/components/Header";
 import { OrderPanel } from "@/components/OrderPanel";
@@ -12,6 +13,7 @@ export default function Home() {
 
   return (
     <>
+      <ChristmasBar />
       <Header />
 
       <section className="hero" id="top">
@@ -35,7 +37,7 @@ export default function Home() {
           </div>
           <div className="stage">
             <div className="badge">
-              <Image src="/img/mascot.jpg" alt="ABCHOPS snack mascots" width={335} height={298} priority />
+              <Image src="/img/logo.jpg" alt="ABCHOPS logo: smiling samosa, springroll and puff-puff" width={340} height={356} priority />
             </div>
             <div className="phone">
               <video
@@ -55,6 +57,7 @@ export default function Home() {
       <main>
         <div className="wrap">
           <div>
+            <ChristmasMenu />
             <section className="sec" id="menu" aria-labelledby="menuT">
               <h2 id="menuT">Menu</h2>
               <p className="lead">Pick single snacks and mix your own order.</p>
@@ -126,9 +129,17 @@ export default function Home() {
           <span>
             © {new Date().getFullYear()} {site.name} · {site.tagline}
           </span>
-          <span>
-            Call <a href={`tel:${site.phone.replace(/\s/g, "")}`}>{site.phone}</a> ·{" "}
-            <a href={waLink()} target="_blank" rel="noopener">
+          <span className="contact">
+            <a className="tip" data-tip="Click to call us" href={`tel:${site.phone.replace(/\s/g, "")}`}>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" />
+              </svg>
+              {site.phone}
+            </a>
+            <a className="tip" data-tip="Click to chat on WhatsApp" href={waLink()} target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z" />
+              </svg>
               WhatsApp us
             </a>
           </span>

@@ -2,14 +2,25 @@
 export const site = {
   name: "ABCHOPS",
   tagline: "Yummy Naija taste of small chops",
-  phone: "07711 050449", // shown in the footer
-  whatsapp: "447448555926", // country code, no +
+  phone: "+44 7711 050449", // shown in the footer
+  whatsapp: "447711050449", // country code, no +
   currency: "GBP",
   locale: "en-GB",
-  deliveryFee: 5, // flat fee in pounds; 0 for free delivery
-  bankDetails: "Account name: ABCHOPS · Sort code: __-__-__ · Account no: ________",
+  // Christmas sale. Set active to false after the season: the banner, section and packages all disappear.
+  // orderBy is shown to customers when filled in, e.g. "Tuesday 22 December, 6pm".
+  christmas: { active: true as boolean, orderBy: "" as string },
+  // Delivery fees in pounds. localAreas are the postcode areas charged the local (Sunderland) fee.
+  delivery: { local: 5, outside: 10, localAreas: ["SR1", "SR2", "SR3", "SR4", "SR5", "SR6"] as string[] },
+  bankDetails: "Account name: Abchops · Sort code: 04-00-05 · Account no: 48900111",
   paymentOptions: ["Bank transfer", "Cash on delivery / collection"],
 } as const;
+
+/** Delivery fee for a UK postcode, or null if it isn't a full postcode. Used by the page and the server. */
+export function deliveryFee(postcode: string): number | null {
+  const pc = postcode.toUpperCase().replace(/\s/g, "");
+  if (!/^[A-Z]{1,2}\d[A-Z\d]?\d[A-Z]{2}$/.test(pc)) return null;
+  return site.delivery.localAreas.includes(pc.slice(0, -3)) ? site.delivery.local : site.delivery.outside;
+}
 
 export const money = (n: number) =>
   new Intl.NumberFormat(site.locale, { style: "currency", currency: site.currency }).format(n);

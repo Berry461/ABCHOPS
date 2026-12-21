@@ -4,10 +4,11 @@ import Image from "next/image";
 import type { Product } from "@/lib/products";
 import { money } from "@/lib/site";
 import { useCart } from "./CartProvider";
+import { QtyButtons } from "./QtyButtons";
 import { SnackArt } from "./SnackArt";
 
 export function ProductCard({ p }: { p: Product }) {
-  const { qty, change } = useCart();
+  const { qty } = useCart();
   const n = qty[p.id] ?? 0;
   return (
     <article className={`item${n > 0 ? " on" : ""}`}>
@@ -23,15 +24,7 @@ export function ProductCard({ p }: { p: Product }) {
         <div className="unit">{p.unit}</div>
         <div className="row">
           <span className="price">{money(p.price)}</span>
-          <div className="qty">
-            <button type="button" onClick={() => change(p.id, -1)} aria-label={`Remove one ${p.name}`}>
-              −
-            </button>
-            <span>{n}</span>
-            <button type="button" onClick={() => change(p.id, 1)} aria-label={`Add one ${p.name}`}>
-              +
-            </button>
-          </div>
+          <QtyButtons id={p.id} name={p.name} />
         </div>
       </div>
     </article>

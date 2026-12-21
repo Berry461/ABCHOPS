@@ -40,7 +40,7 @@ src/
     api/enquiry/route.ts  POST: validates event quote request, emails owner
   components/
     CartProvider.tsx      client cart state (React context): qty per product, delivery/collection mode, totals
-    Header.tsx            sticky header with wordmark, nav, cart count
+    Header.tsx            sticky header with logo, nav (menu button under 700px), cart count
     ProductCard.tsx       product tile with photo (or SnackArt drawing) and +/- buttons
     OrderPanel.tsx        order summary, checkout form, confirmation dialog
     EventForm.tsx         event quote form
@@ -68,11 +68,13 @@ They are **not set yet**: the client has not given an email address. Until they 
 ## Business details
 
 - Currency: GBP (£), locale `en-GB`, UK postcodes. Delivery or collection.
-- Footer phone (from the packaging stickers): `07711 050449`
-- WhatsApp (from the client's WhatsApp catalogue): `447448555926`. Test messages reach the client's real WhatsApp.
-- Prices in `products.ts` are **placeholders** until the client confirms them.
-- Bank details in `site.ts` are a placeholder containing `__` and must not be shown to customers while they do.
-- Brand colours: red `#e3241b`, charcoal `#2b2b2b`, orange `#f39a1e`. The wordmark is `public/img/wordmark.jpg`; the mascot is `public/img/mascot.jpg`.
+- Footer phone: `+44 7711 050449` (international format, no leading 0)
+- WhatsApp: `447711050449`, the same number as the footer phone (confirmed by the client, December 2026). Test messages reach the client's real WhatsApp.
+- Prices in `products.ts` are confirmed by the client (December 2026).
+- Delivery is £5 within Sunderland (SR1–SR6) and £10 outside, worked out from the postcode by `deliveryFee()` in `site.ts`, on the page and again on the server.
+- Christmas packages (prices confirmed by the client's poster) are switched on and off with `site.christmas.active`; `site.christmas.orderBy` shows the order deadline.
+- Bank details in `site.ts` are confirmed by the client (December 2026). The dialog hides them if they ever contain `__` again.
+- Brand colours: red `#e3241b`, charcoal `#2b2b2b`, orange `#f39a1e`. The logo is `public/img/logo.jpg` (mascots and wordmark together): always show it whole, never cropped or split.
 
 ## Rules
 
@@ -133,17 +135,16 @@ They are **not set yet**: the client has not given an email address. Until they 
 
 6. `src/app/globals.css`: add `.eform .ok a{color:#1b7a3a}`.
 
-**Check:** with no `.env.local`, run `npm run build && npm start`, add an item, fill in name, phone, address and postcode, and place an order. You should see "One last step", and the button's link should start with `https://wa.me/447448555926?text=Order%20ABC-`. Submit the event form with a date and guest count, and the green WhatsApp link should appear. Then run typecheck and build, and commit with a message like `Hand orders over to WhatsApp until email is set up` (no AI attribution).
+**Check:** with no `.env.local`, run `npm run build && npm start`, add an item, fill in name, phone, address and postcode, and place an order. You should see "One last step", and the button's link should start with `https://wa.me/447711050449?text=Order%20ABC-`. Submit the event form with a date and guest count, and the green WhatsApp link should appear. Then run typecheck and build, and commit with a message like `Hand orders over to WhatsApp until email is set up` (no AI attribution).
 
 ---
 
 ## Backlog (only when asked)
 
-- Real photos for mosa, fish pie, fish roll and egg roll (currently `SnackArt` drawings). The client is sharing a folder of photos and videos.
+- Swap in the client's own photos for mosa, fish pie, fish roll and egg roll when available (current ones were supplied by the client in December 2026). `SnackArt` drawings remain as a fallback for any product without `image`.
 - Confirm what the rough, craggy fried balls in `partybox.jpg` are, and add them to the menu if they're sold.
-- Replace placeholder prices and bank details once the client confirms them.
 - Lighter hero: load `cones.mp4` only when visible, or offer a poster-only version on slow connections, to save Netlify bandwidth credits.
 - Save orders to a database (e.g. Supabase or Neon) and add an `/admin` page behind a login.
 - Stripe Checkout for card payments (UK).
-- Delivery zones and fees by postcode.
+- Finer delivery zones by postcode (only Sunderland and outside exist today).
 - Customer confirmation emails, once a domain is verified in Resend.
