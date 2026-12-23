@@ -1,6 +1,7 @@
 // Shop-wide settings. Edit these to change what the site shows.
 export const site = {
   name: "ABCHOPS",
+  area: "Sunderland, UK", // shown in the hero
   tagline: "Yummy Naija taste of small chops",
   phone: "+44 7711 050449", // shown in the footer
   whatsapp: "447711050449", // country code, no +
@@ -8,7 +9,12 @@ export const site = {
   locale: "en-GB",
   // Christmas sale. Set active to false after the season: the banner, section and packages all disappear.
   // orderBy is shown to customers when filled in, e.g. "Tuesday 22 December, 6pm".
-  christmas: { active: true as boolean, orderBy: "" as string },
+  // preorder: menu item ids shown as "also available to pre-order" buttons in the Christmas section.
+  christmas: {
+    active: true as boolean,
+    orderBy: "" as string,
+    preorder: ["meatpie", "meatpie-small", "fishroll", "eggroll"] as string[],
+  },
   // Delivery fees in pounds. localAreas are the postcode areas charged the local (Sunderland) fee.
   delivery: { local: 5, outside: 10, localAreas: ["SR1", "SR2", "SR3", "SR4", "SR5", "SR6"] as string[] },
   bankDetails: "Account name: Abchops · Sort code: 04-00-05 · Account no: 48900111",

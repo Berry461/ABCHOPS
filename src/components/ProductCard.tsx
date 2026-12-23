@@ -9,21 +9,22 @@ import { SnackArt } from "./SnackArt";
 
 export function ProductCard({ p }: { p: Product }) {
   const { qty } = useCart();
-  const n = qty[p.id] ?? 0;
   return (
-    <article className={`item${n > 0 ? " on" : ""}`}>
+    <article id={`item-${p.id}`} className={`item${qty[p.id] ? " on" : ""}`}>
       <div className="pic">
         {p.image ? (
-          <Image src={`/img/${p.image}.jpg`} alt={p.name} fill sizes="(max-width:520px) 50vw, 260px" />
+          <Image src={`/img/${p.image}.jpg`} alt={p.name} fill sizes="(max-width:520px) 92vw, 420px" />
         ) : (
           <SnackArt id={p.id} label={p.name} />
         )}
       </div>
       <div className="body">
-        <h3>{p.name}</h3>
-        <div className="unit">{p.unit}</div>
-        <div className="row">
+        <div className="top">
+          <h3>{p.name}</h3>
           <span className="price">{money(p.price)}</span>
+        </div>
+        <p className="unit">{p.unit}</p>
+        <div className="buy">
           <QtyButtons id={p.id} name={p.name} />
         </div>
       </div>

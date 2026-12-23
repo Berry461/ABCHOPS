@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { ChristmasBar, ChristmasMenu } from "@/components/ChristmasMenu";
+import { ChristmasMenu } from "@/components/ChristmasMenu";
+import { Effects } from "@/components/Effects";
 import { EventForm } from "@/components/EventForm";
 import { Header } from "@/components/Header";
 import { OrderPanel } from "@/components/OrderPanel";
@@ -13,7 +14,6 @@ export default function Home() {
 
   return (
     <>
-      <ChristmasBar />
       <Header />
 
       <section className="hero" id="top">
@@ -34,6 +34,11 @@ export default function Home() {
                 Book for an event
               </a>
             </div>
+            <ul className="chips">
+              <li>Freshly made</li>
+              <li>Delivery &amp; collection</li>
+              <li>{site.area}</li>
+            </ul>
           </div>
           <div className="stage">
             <div className="badge">
@@ -123,6 +128,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <Effects />
 
       <footer>
         <div className="wrap">

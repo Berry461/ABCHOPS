@@ -1,16 +1,18 @@
-import { products } from "@/lib/products";
+import { productById, products } from "@/lib/products";
 import { money, site, waLink } from "@/lib/site";
 import { QtyButtons } from "./QtyButtons";
 
 const packages = products.filter((p) => p.category === "christmas");
 
-/** Slim bar above the header. Hidden when site.christmas.active is false. */
+/** Slim bar at the top of the sticky header. Hidden when site.christmas.active is false. */
 export function ChristmasBar() {
   if (!packages.length) return null;
+  const from = Math.min(...packages.map((p) => p.price));
   return (
     <a className="xbar" href="#christmas">
-      <span>
-        Christmas packages from {money(Math.min(...packages.map((p) => p.price)))} <b>Order now</b>
+      <span>Christmas packages from {Number.isInteger(from) ? `£${from}` : money(from)}</span>
+      <span className="xpill">
+        Order now <span aria-hidden="true">→</span>
       </span>
     </a>
   );
@@ -37,9 +39,21 @@ export function ChristmasMenu() {
           </article>
         ))}
       </div>
-      <p className="xmore">
-        Meat pie, fish roll and egg roll are also available to pre-order <a href="#menu">from the menu</a>.
-      </p>
+      <div className="xmore">
+        <span>Also available to pre-order:</span>
+        <ul>
+          {site.christmas.preorder.map((id) => {
+            const p = productById.get(id);
+            return p ? (
+              <li key={id}>
+                <a href={`#item-${id}`}>
+                  {p.name} <span aria-hidden="true">→</span>
+                </a>
+              </li>
+            ) : null;
+          })}
+        </ul>
+      </div>
       <a
         className="cta xcustom"
         href={waLink("Hello ABCHOPS, I'd like a custom Christmas package.")}
