@@ -33,14 +33,14 @@ npm run build      # must pass before every commit
 src/
   app/
     page.tsx              home page: hero, menu, packs, order panel, events, footer
-    layout.tsx            html shell, font import, CartProvider
+    layout.tsx            html shell, font import, CartProvider, theme script (saved choice or device setting, before paint)
     globals.css           all styles; colour tokens at the top (:root)
     icon.jpg              favicon
     api/order/route.ts    POST: validates order, recalculates prices server-side, emails owner
     api/enquiry/route.ts  POST: validates event quote request, emails owner
   components/
     CartProvider.tsx      client cart state (React context): qty per product, delivery/collection mode, totals
-    Header.tsx            sticky header with logo, nav (menu button under 700px), cart count
+    Header.tsx            sticky header with logo, nav (menu button under 700px), light/dark switch, cart icon with count
     ProductCard.tsx       menu card: photo, name + price, details, QtyButtons (one card per row on phones)
     QtyButtons.tsx        "Add to order" button that becomes a − n + stepper
     ChristmasMenu.tsx     Christmas banner and packages (site.christmas.active)
