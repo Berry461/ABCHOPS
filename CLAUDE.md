@@ -14,7 +14,7 @@ The site is built for a client by Opeyemi (GitHub: Berry461). It is hosted on **
 
 - Next.js 16 (App Router) with Turbopack, React 19, TypeScript (strict)
 - Plain CSS in `src/app/globals.css` (no Tailwind, no CSS-in-JS)
-- Font: Inter, bundled through `@fontsource-variable/inter` (do not switch to `next/font/google`; it fails in offline or sandboxed builds)
+- Font: Montserrat (weights 500–800, body text 500), bundled through `@fontsource/montserrat` static files: chosen by the client in December 2026 to match the logo and look sharper on Windows. Do not switch to `next/font/google` (it fails in offline or sandboxed builds) or to a variable font (renders jagged on Windows).
 - Email: `resend` package, server-side only
 - Hosting: Netlify (`netlify.toml`, Node 22). Must also run on Vercel without changes.
 
@@ -41,7 +41,10 @@ src/
   components/
     CartProvider.tsx      client cart state (React context): qty per product, delivery/collection mode, totals
     Header.tsx            sticky header with logo, nav (menu button under 700px), cart count
-    ProductCard.tsx       product tile with photo (or SnackArt drawing) and +/- buttons
+    ProductCard.tsx       menu card: photo, name + price, details, QtyButtons (one card per row on phones)
+    QtyButtons.tsx        "Add to order" button that becomes a − n + stepper
+    ChristmasMenu.tsx     Christmas banner and packages (site.christmas.active)
+    Effects.tsx           scroll-reveal for cards and the "added" toast
     OrderPanel.tsx        order summary, checkout form, confirmation dialog
     EventForm.tsx         event quote form
     SnackArt.tsx          SVG drawings for snacks without a photo yet
@@ -49,6 +52,7 @@ src/
     site.ts               shop settings: phone, WhatsApp, currency (GBP), delivery fee, bank details, money(), waLink()
     products.ts           menu, packs and event gallery
     email.ts              sendToOwner(), clean(), validPhone() (server-only)
+    notify.ts             notifyOwner(): email + WhatsApp (CallMeBot) together (server-only)
 public/img/               product and gallery photos (.jpg)
 public/video/             cones.mp4 (hero), boxes.mp4 (events gallery) + poster .jpg files
 ```
@@ -62,6 +66,10 @@ Set in `.env.local` locally and in Netlify under Project configuration → Envir
 | `RESEND_API_KEY` | Resend API key (`re_...`) |
 | `ORDER_EMAIL` | Where orders and enquiries are sent |
 | `ORDER_FROM` | Sender, e.g. `ABCHOPS Orders <onboarding@resend.dev>` |
+| `CALLMEBOT_APIKEY` | CallMeBot key for the owner's WhatsApp (free; the owner gets it by messaging the CallMeBot bot from their phone) |
+| `CALLMEBOT_PHONE` | The owner's WhatsApp number that registered with CallMeBot, e.g. `447711050449` |
+
+Every order and event enquiry is sent to the owner by **email and WhatsApp at the same time** (`notifyOwner()` in `src/lib/notify.ts`). If either one gets through, the customer sees success; failures are logged in Netlify's function logs. Only when both fail does the customer get the error with the WhatsApp link. With neither set up, the browser hands the order to WhatsApp.
 
 They are **not set yet**: the client has not given an email address. Until they are set, the site must still work for demos by handing orders over to WhatsApp (see Task 1).
 

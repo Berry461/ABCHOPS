@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { clean, emailConfigured, sendToOwner, validPhone } from "@/lib/email";
+import { clean, validPhone } from "@/lib/email";
+import { anyChannelConfigured, notifyOwner } from "@/lib/notify";
 
 export async function POST(req: Request) {
   let body: Record<string, unknown>;
@@ -27,22 +28,19 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: true, via: "whatsapp" });
   }
 
-  // No email set up yet: the browser sends the request on WhatsApp instead.
-  if (!emailConfigured()) return NextResponse.json({ ok: true, via: "whatsapp" });
+  // Nothing set up yet: the browser sends the request on WhatsApp instead.
+  if (!anyChannelConfigured()) return NextResponse.json({ ok: true, via: "whatsapp" });
 
-  try {
-    await sendToOwner(`ABCHOPS event enquiry – ${type}, ${date}, ${guests} guests`, [
-      ["Name", name],
-      ["Phone", phone],
-      ["Event type", type],
-      ["Date", date],
-      ["Guests", String(guests)],
-      ["Packaging", pack],
-      ["Details", notes || "-"],
-    ]);
-  } catch (e) {
-    console.error("Enquiry email failed", e);
-    return NextResponse.json({ error: "We couldn't send that online." }, { status: 502 });
-  }
+  // Sent to the owner by email and WhatsApp at once; one getting through is enough.
+  const delivered = await notifyOwner("Enquiry", `ABCHOPS event enquiry – ${type}, ${date}, ${guests} guests`, [
+    ["Name", name],
+    ["Phone", phone],
+    ["Event type", type],
+    ["Date", date],
+    ["Guests", String(guests)],
+    ["Packaging", pack],
+    ["Details", notes || "-"],
+  ]);
+  if (!delivered) return NextResponse.json({ error: "We couldn't send that online." }, { status: 502 });
   return NextResponse.json({ ok: true });
 }

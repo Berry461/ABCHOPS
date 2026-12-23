@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { clean, emailConfigured, sendToOwner, validPhone } from "@/lib/email";
+import { clean, validPhone } from "@/lib/email";
+import { anyChannelConfigured, notifyOwner } from "@/lib/notify";
 import { productById } from "@/lib/products";
 import { deliveryFee, money, site } from "@/lib/site";
 
@@ -50,27 +51,24 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: true, orderNo, total, via: "whatsapp" });
   }
 
-  // No email set up yet: the browser sends the order on WhatsApp instead.
-  if (!emailConfigured()) return NextResponse.json({ ok: true, orderNo, total, via: "whatsapp" });
+  // Nothing set up yet: the browser sends the order on WhatsApp instead.
+  if (!anyChannelConfigured()) return NextResponse.json({ ok: true, orderNo, total, via: "whatsapp" });
 
-  try {
-    await sendToOwner(`New ABCHOPS order ${orderNo} – ${money(total)}`, [
-      ["Order number", orderNo],
-      ["Items", items.map((i) => `${i.qty} × ${i.name} = ${money(i.line)}`).join("\n")],
-      ["Subtotal", money(subtotal)],
-      ["Delivery", mode === "Delivery" ? money(delivery) : "Collection"],
-      ["Total", money(total)],
-      ["Customer", name],
-      ["Phone", phone],
-      ["Address", mode === "Delivery" ? `${address}, ${postcode}` : "-"],
-      ["When", when],
-      ["Payment", pay],
-      ["Notes", notes || "-"],
-    ]);
-  } catch (e) {
-    console.error("Order email failed", e);
-    return NextResponse.json({ error: "We couldn't send your order online." }, { status: 502 });
-  }
+  // Sent to the owner by email and WhatsApp at once; one getting through is enough.
+  const delivered = await notifyOwner(`Order ${orderNo}`, `New ABCHOPS order ${orderNo} – ${money(total)}`, [
+    ["Order number", orderNo],
+    ["Items", items.map((i) => `${i.qty} × ${i.name} = ${money(i.line)}`).join("\n")],
+    ["Subtotal", money(subtotal)],
+    ["Delivery", mode === "Delivery" ? money(delivery) : "Collection"],
+    ["Total", money(total)],
+    ["Customer", name],
+    ["Phone", phone],
+    ["Address", mode === "Delivery" ? `${address}, ${postcode}` : "-"],
+    ["When", when],
+    ["Payment", pay],
+    ["Notes", notes || "-"],
+  ]);
+  if (!delivered) return NextResponse.json({ error: "We couldn't send your order online." }, { status: 502 });
 
   return NextResponse.json({ ok: true, orderNo, total });
 }
