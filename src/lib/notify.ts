@@ -11,7 +11,8 @@ export async function sendWhatsAppToOwner(text: string) {
   if (!key || !phone) throw new Error("WhatsApp is not configured: set CALLMEBOT_APIKEY and CALLMEBOT_PHONE");
 
   const url = `https://api.callmebot.com/whatsapp.php?phone=${phone}&apikey=${encodeURIComponent(key)}&text=${encodeURIComponent(text)}`;
-  const res = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(12000) });
+  // Give up after 4 seconds so a slow CallMeBot never holds up checkout; the email still goes.
+  const res = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(4000) });
   const body = await res.text();
   // CallMeBot echoes the message, then says "Message queued" or the reason it failed, so read its words.
   const said = body.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
