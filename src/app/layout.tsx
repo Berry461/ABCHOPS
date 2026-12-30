@@ -25,6 +25,20 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body>
+        {/* Loading screen: shown once per visit (browser session), removed as soon as the page has loaded. */}
+        <div id="splash" aria-hidden="true">
+          <div className="splash-logo">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/img/logo.jpg" alt="" width={340} height={356} />
+          </div>
+          <div className="splash-spin" />
+          <p>Loading delicious small chops…</p>
+        </div>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){var d=document.documentElement,s=document.getElementById("splash");try{if(sessionStorage.getItem("splash")){d.dataset.splash="done";return}sessionStorage.setItem("splash","1")}catch(e){}var t0=Date.now(),gone=false;function hide(){if(gone)return;gone=true;setTimeout(function(){s&&s.classList.add("out");setTimeout(function(){d.dataset.splash="done";dispatchEvent(new Event("splashdone"))},400)},Math.max(0,700-(Date.now()-t0)))}if(document.readyState==="complete")hide();else addEventListener("load",hide);setTimeout(hide,2500)})()`,
+          }}
+        />
         <CartProvider>{children}</CartProvider>
       </body>
     </html>

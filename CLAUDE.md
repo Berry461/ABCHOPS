@@ -33,7 +33,7 @@ npm run build      # must pass before every commit
 src/
   app/
     page.tsx              home page: hero, menu, packs, order panel, events, footer
-    layout.tsx            html shell, font import, CartProvider, theme script (saved choice or device setting, before paint)
+    layout.tsx            html shell, font import, CartProvider, theme script, loading screen with logo (once per visit, max 2.5s)
     globals.css           all styles; colour tokens at the top (:root)
     icon.jpg              favicon
     api/order/route.ts    POST: validates order, recalculates prices server-side, emails owner
@@ -44,6 +44,7 @@ src/
     ProductCard.tsx       menu card: photo, name + price, details, QtyButtons (one card per row on phones)
     QtyButtons.tsx        "Add to order" button that becomes a − n + stepper
     ChristmasMenu.tsx     Christmas banner and packages (site.christmas.active)
+    ChristmasPopup.tsx    Christmas packages popup, once per visit after the loading screen (site.christmas.active)
     Effects.tsx           scroll-reveal for cards and the "added" toast
     OrderPanel.tsx        order summary, checkout form, confirmation dialog
     EventForm.tsx         event quote form

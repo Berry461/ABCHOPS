@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { ChristmasMenu } from "@/components/ChristmasMenu";
+import { ChristmasPopup } from "@/components/ChristmasPopup";
 import { Effects } from "@/components/Effects";
 import { EventForm } from "@/components/EventForm";
 import { Header } from "@/components/Header";
@@ -130,6 +131,7 @@ export default function Home() {
       </section>
 
       <Effects />
+      <ChristmasPopup />
 
       <footer>
         <div className="wrap">

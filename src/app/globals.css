@@ -212,3 +212,36 @@ dialog a,dialog button{flex:1;text-align:center;border-radius:12px;padding:12px;
 .tip:last-child::after{left:auto;right:0;transform:translateY(4px)}
 @media(hover:hover){.tip:last-child:hover::after{transform:none}}
 .tip:last-child:focus-visible::after{transform:none}
+/* Loading screen (layout.tsx) */
+#splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;background:var(--mist);transition:opacity .4s ease,visibility .4s}
+#splash.out{opacity:0;visibility:hidden}
+html[data-splash=done] #splash{display:none}
+.splash-logo{width:min(46vw,210px);aspect-ratio:1;border-radius:50%;overflow:hidden;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 12px color-mix(in srgb,var(--red) 14%,transparent),0 18px 40px -18px rgba(0,0,0,.5);animation:splash-pulse 1.6s ease-in-out infinite}
+.splash-logo img{width:66%;height:auto}
+.splash-spin{width:54px;height:54px;border-radius:50%;border:5px solid color-mix(in srgb,var(--gold) 25%,transparent);border-top-color:var(--red);animation:splash-spin .8s linear infinite}
+#splash p{margin:0;font-weight:600;font-size:18px;color:var(--muted);text-align:center;padding:0 16px}
+@keyframes splash-spin{to{transform:rotate(360deg)}}
+@keyframes splash-pulse{50%{transform:scale(1.04)}}
+@media (prefers-reduced-motion:reduce){#splash{display:none}}
+
+/* Christmas popup (ChristmasPopup.tsx) */
+dialog.xpop{padding:0;max-width:420px;overflow:hidden;background:var(--card);border-radius:24px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+dialog.xpop[open]{animation:xpop-in .35s cubic-bezier(.2,.9,.3,1.2)}
+dialog.xpop::backdrop{background:rgba(20,8,5,.65)}
+@keyframes xpop-in{from{opacity:0;transform:translateY(18px) scale(.96)}}
+.xpop-pic{position:relative;height:clamp(150px,30vh,210px)}
+.xpop-pic img{object-fit:cover;object-position:center 40%}
+dialog .xpop-x{position:absolute;top:12px;right:12px;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#fff8f0;color:#2b2b2b;font-size:28px;line-height:1;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.xpop-body{padding:20px 22px 22px;text-align:center}
+dialog.xpop h2{font-size:clamp(26px,7vw,32px);margin:0}
+.xpop-sub{margin:4px 0 14px;color:var(--gold);font-weight:700}
+.xpop ul{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px;text-align:left}
+.xpop li{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.xpop li b{display:block;font-size:17px}
+.xpop li small{display:block;color:var(--muted);font-size:13px;line-height:1.35}
+.xpop-price{flex:none;font-weight:800;font-size:20px;color:var(--red)}
+dialog a.xpop-go{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:999px;background:var(--red);color:#fff;font-size:18px;box-shadow:0 12px 24px -12px rgba(227,36,27,.9)}
+dialog a.xpop-go:hover{background:var(--red-d)}
+.xpop-foot{margin:14px 0 0;font-size:14px;color:var(--muted)}
+dialog .xpop-foot a{flex:none;display:inline;padding:0;min-height:0;color:var(--red);font-weight:800;text-decoration:none;white-space:nowrap}
+dialog .xpop-foot a:hover{color:var(--red-d)}
