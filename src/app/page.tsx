@@ -42,9 +42,6 @@ export default function Home() {
             </ul>
           </div>
           <div className="stage">
-            <div className="badge">
-              <Image src="/img/logo.jpg" alt="ABCHOPS logo: smiling samosa, springroll and puff-puff" width={340} height={356} priority />
-            </div>
             <div className="phone">
               <video
                 src="/video/cones.mp4"
