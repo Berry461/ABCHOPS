@@ -1,6 +1,6 @@
 import Image from "next/image";
-import { ChristmasMenu } from "@/components/ChristmasMenu";
-import { ChristmasPopup } from "@/components/ChristmasPopup";
+import { SeasonMenu } from "@/components/SeasonMenu";
+import { SeasonPopup } from "@/components/SeasonPopup";
 import { Effects } from "@/components/Effects";
 import { EventForm } from "@/components/EventForm";
 import { Header } from "@/components/Header";
@@ -60,7 +60,7 @@ export default function Home() {
       <main>
         <div className="wrap">
           <div>
-            <ChristmasMenu />
+            <SeasonMenu />
             <section className="sec" id="menu" aria-labelledby="menuT">
               <h2 id="menuT">Menu</h2>
               <p className="lead">Pick single snacks and mix your own order.</p>
@@ -128,7 +128,7 @@ export default function Home() {
       </section>
 
       <Effects />
-      <ChristmasPopup />
+      <SeasonPopup />
 
       <footer>
         <div className="wrap">

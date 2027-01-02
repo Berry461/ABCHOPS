@@ -10,19 +10,32 @@ export type Product = {
   unit: string;
   price: number;
   image?: string;
-  category: "snack" | "pack" | "christmas";
-  contents?: string[]; // what is inside a Christmas package
+  category: "snack" | "pack" | "season";
+  blurb?: string; // one-line description of a seasonal package
+  contents?: string[]; // what is inside a seasonal package
 };
 
-// Prices and contents from the client's Christmas poster (2026).
-const christmas: Product[] = [
-  { id: "xmas-simple", name: "Christmas Simple", unit: "package", price: 30, category: "christmas", contents: ["5 springroll", "5 samosa", "5 chicken", "20 puff-puff", "20 mosa"] },
-  { id: "xmas-deluxe", name: "Christmas Deluxe", unit: "package", price: 50, category: "christmas", contents: ["10 springroll", "10 samosa", "10 chicken", "30 puff-puff", "20 mosa"] },
-  { id: "xmas-large", name: "Christmas Large", unit: "package", price: 70, category: "christmas", contents: ["15 springroll", "15 samosa", "15 chicken", "40 puff-puff", "20 mosa"] },
+// New Year packages, prices and contents from the client (January 2027). Shown while site.season.active.
+const season: Product[] = [
+  {
+    id: "ny-big", name: "Big Celebration Pack", unit: "package", price: 70, category: "season",
+    blurb: "The perfect choice for celebrations, parties and special occasions.",
+    contents: ["22 spring rolls", "22 samosas", "20 chicken", "30 puff-puff", "20 mosa"],
+  },
+  {
+    id: "ny-party", name: "Party Treat", unit: "package", price: 40, category: "season",
+    blurb: "More bites, more enjoyment. Great for sharing.",
+    contents: ["11 spring rolls", "11 samosas", "10 chicken", "30 puff-puff", "20 mosa"],
+  },
+  {
+    id: "ny-mini", name: "Mini Treat", unit: "package", price: 25, category: "season",
+    blurb: "Perfect for personal treats and small family gatherings.",
+    contents: ["5 spring rolls", "5 samosas", "4 chicken", "30 puff-puff", "20 mosa"],
+  },
 ];
 
 export const products: Product[] = [
-  ...(site.christmas.active ? christmas : []),
+  ...(site.season.active ? season : []),
 
   { id: "springroll", name: "Springroll", unit: "per piece", price: 0.9, image: "springroll", category: "snack" },
   { id: "samosa", name: "Samosa", unit: "per piece", price: 0.9, image: "samosa", category: "snack" },

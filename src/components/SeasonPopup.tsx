@@ -4,14 +4,15 @@ import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { products } from "@/lib/products";
 import { money, site, waLink } from "@/lib/site";
+import { seasonId } from "./SeasonMenu";
 
-const packages = products.filter((p) => p.category === "christmas");
+const packages = products.filter((p) => p.category === "season");
 
 /**
- * Pops up the Christmas packages once per visit (browser session), after the loading screen.
- * Hidden when site.christmas.active is false, and skipped when the visitor arrives on a link to a section.
+ * Pops up the seasonal packages once per visit (browser session), after the loading screen.
+ * Hidden when site.season.active is false, and skipped when the visitor arrives on a link to a section.
  */
-export function ChristmasPopup() {
+export function SeasonPopup() {
   const ref = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -55,13 +56,13 @@ export function ChristmasPopup() {
         </button>
       </div>
       <div className="xpop-body">
-        <h2 id="xpopT">Christmas packages</h2>
-        <p className="xpop-sub">Now taking orders{site.christmas.orderBy ? ` until ${site.christmas.orderBy}` : ""}</p>
+        <h2 id="xpopT">{site.season.name} packages</h2>
+        <p className="xpop-sub">Now taking orders{site.season.orderBy ? ` until ${site.season.orderBy}` : ""}</p>
         <ul>
           {packages.map((p) => (
             <li key={p.id}>
               <span>
-                <b>{p.name.replace("Christmas ", "")}</b>
+                <b>{p.name}</b>
                 <small>{p.contents?.slice(0, 3).join(", ")} and more</small>
               </span>
               <span className="xpop-price">{money(p.price).replace(".00", "")}</span>
@@ -70,7 +71,7 @@ export function ChristmasPopup() {
         </ul>
         <a
           className="xpop-go"
-          href="#christmas"
+          href={`#${seasonId}`}
           onClick={close}
         >
           Order now
@@ -81,7 +82,7 @@ export function ChristmasPopup() {
             Get a quote
           </a>{" "}
           or{" "}
-          <a href={waLink("Hello ABCHOPS, I'd like a custom Christmas package.")} target="_blank" rel="noopener">
+          <a href={waLink(`Hello ABCHOPS, I'd like a custom ${site.season.name} package.`)} target="_blank" rel="noopener">
             ask for a custom package
           </a>
           .

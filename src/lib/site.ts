@@ -7,11 +7,13 @@ export const site = {
   whatsapp: "447711050449", // country code, no +
   currency: "GBP",
   locale: "en-GB",
-  // Christmas sale. Set active to false after the season: the banner, section and packages all disappear.
+  // Seasonal packages (New Year now; change name and the packages in products.ts for the next season).
+  // Set active to false after the season: the banner, section, popup and packages all disappear.
   // orderBy is shown to customers when filled in, e.g. "Tuesday 22 December, 6pm".
-  // preorder: menu item ids shown as "also available to pre-order" buttons in the Christmas section.
-  christmas: {
+  // preorder: menu item ids shown as "also available to pre-order" buttons in the seasonal section.
+  season: {
     active: true as boolean,
+    name: "New Year" as string,
     orderBy: "" as string,
     preorder: ["meatpie", "meatpie-small", "fishroll", "eggroll"] as string[],
   },

@@ -189,6 +189,7 @@ dialog a,dialog button{flex:1;text-align:center;border-radius:12px;padding:12px;
 .xcard{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s;box-shadow:0 24px 50px -28px rgba(0,0,0,.8);background:#fff6e6;color:#2b2b2b;border:2px solid #d9a441;border-radius:16px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
 .xcard h3{font-size:22px}
 .xprice{font-size:44px;line-height:1.1;font-weight:800;color:#b81a13}
+.xblurb{margin:2px 0 8px;font-size:14px;line-height:1.45;color:#6b4a3a;text-align:center;max-width:32ch}
 .xcard ul{list-style:none;margin:4px 0 10px;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px}
 .xcard .qty,.xcard .add{margin-top:auto;width:100%;flex:none}
 .xcard .qty{background:#fff;border-color:#d9a441}
@@ -221,7 +222,7 @@ html[data-splash=done] #splash{display:none}
 @keyframes splash-pulse{50%{transform:scale(1.04)}}
 @media (prefers-reduced-motion:reduce){#splash{display:none}}
 
-/* Christmas popup (ChristmasPopup.tsx) */
+/* Seasonal packages popup (SeasonPopup.tsx) */
 dialog.xpop{padding:0;max-width:420px;overflow:hidden;background:var(--card);border-radius:24px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
 dialog.xpop[open]{animation:xpop-in .35s cubic-bezier(.2,.9,.3,1.2)}
 dialog.xpop::backdrop{background:rgba(20,8,5,.65)}

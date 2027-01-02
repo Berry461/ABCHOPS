@@ -43,8 +43,8 @@ src/
     Header.tsx            sticky header with logo, nav (menu button under 700px), light/dark switch, cart icon with count
     ProductCard.tsx       menu card: photo, name + price, details, QtyButtons (one card per row on phones)
     QtyButtons.tsx        "Add to order" button that becomes a − n + stepper
-    ChristmasMenu.tsx     Christmas banner and packages (site.christmas.active)
-    ChristmasPopup.tsx    Christmas packages popup, once per visit after the loading screen (site.christmas.active)
+    SeasonMenu.tsx        seasonal banner and packages section, currently New Year (site.season)
+    SeasonPopup.tsx       seasonal packages popup, once per visit after the loading screen (site.season)
     Effects.tsx           scroll-reveal for cards and the "added" toast
     OrderPanel.tsx        order summary, checkout form, confirmation dialog
     EventForm.tsx         event quote form
@@ -81,7 +81,7 @@ They are **not set yet**: the client has not given an email address. Until they 
 - WhatsApp: `447711050449`, the same number as the footer phone (confirmed by the client, December 2026). Test messages reach the client's real WhatsApp.
 - Prices in `products.ts` are confirmed by the client (December 2026).
 - Delivery is £5 within Sunderland (SR1–SR6) and £10 outside, worked out from the postcode by `deliveryFee()` in `site.ts`, on the page and again on the server.
-- Christmas packages (prices confirmed by the client's poster) are switched on and off with `site.christmas.active`; `site.christmas.orderBy` shows the order deadline.
+- Seasonal packages (now **New Year**: Big Celebration Pack £70, Party Treat £40, Mini Treat £25, confirmed by the client in January 2027) are the `category: "season"` products in `products.ts`. `site.season.name` sets the title everywhere (banner, nav, section, popup, WhatsApp text) and the section anchor (`#new-year`); `site.season.active` switches them all on or off; `site.season.orderBy` shows the order deadline.
 - Bank details in `site.ts` are confirmed by the client (December 2026). The dialog hides them if they ever contain `__` again.
 - Brand colours: red `#e3241b`, charcoal `#2b2b2b`, orange `#f39a1e`. The logo is `public/img/logo.jpg` (mascots and wordmark together): always show it whole, never cropped or split.
 

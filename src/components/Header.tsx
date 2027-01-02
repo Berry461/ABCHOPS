@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { ChristmasBar } from "./ChristmasMenu";
+import { SeasonBar, seasonId } from "./SeasonMenu";
 import { site } from "@/lib/site";
 import { useCart } from "./CartProvider";
 
@@ -39,13 +39,13 @@ export function Header() {
   }, []);
   return (
     <header ref={ref} className={scrolled ? "scrolled" : undefined}>
-      <ChristmasBar />
+      <SeasonBar />
       <div className="wrap">
         <a className="logo" href="#top" aria-label="ABCHOPS home">
           <Image src="/img/logo.jpg" alt="ABCHOPS" width={340} height={356} priority />
         </a>
         <nav id="mainnav" aria-label="Main" className={open ? "open" : undefined} onClick={() => setOpen(false)}>
-          {site.christmas.active && <a href="#christmas">Christmas</a>}
+          {site.season.active && <a href={`#${seasonId}`}>{site.season.name}</a>}
           <a href="#menu">Menu</a>
           <a href="#packs">Packs</a>
           <a href="#events">Events</a>
